@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <h1>Week 7 | Holy crap even more JavaScript!</h1>
+    <br>
+    <h2>Current Number</h2>
+    <!--Setting up a number-->
+    <h2 id="number">0</h2>
+
+    <!--Setting up buttons-->
+    <input type="button" id="increment" value="Increment">
+    <input type="button" id="decrement" value="Decrement">
+
+    <br>
+    <hr>
+    <h2>The Best Joke in the World</h2>
+    <!--Container for the joke-->
+    <div id="joke_container">
+        <!--The joke-->
+        <div id="the_joke">
+            <h3>Where does a polar bear store its money?</h3>
+        </div>
+        <!--The answer-->
+        <div id="joke_answer">
+
+        </div>
+        <!--A button-->
+        <input type="button" id="give_answer" value="Where?">
+    </div>
+
+    <br>
+    <hr>
+    <h2>Another Example</h2>
+    <!--A text box-->
+    <input type="text" id="text_box" placeHolder="Enter Some Text...">
+
+    <!--Place where we -->
+    <div id="storedText">
+
+    </div>
+    <input type="button" id="save_text_button" value="save_text">
+
+    <script>
+        // Getting the number text
+        var number_text = document.querySelector("#number")
+
+        // Getting the 2 buttons
+        var increment_button = document.querySelector("#increment")
+        var decrement_button = document.querySelector("#decrement")
+
+        var current_number = 0
+
+        function add()
+        {
+            current_number++
+            number_text.innerHTML = current_number
+        }
+
+        function subtract()
+        {
+            current_number--
+            number_text.innerHTML = current_number
+        }
+
+        // Adding an event listener
+        // The first value is the event
+        // The second value is the function to call
+        increment_button.addEventListener("click",add)
+        decrement_button.addEventListener("click", subtract)
+
+        var answer_container = document.querySelector("#joke_answer")
+        var answer_button = document.querySelector("#give_answer")
+
+        function give_answer()
+        {
+            answer_container.innerHTML += "<h4>The Snow Bank!</h4>"
+        }
+
+        answer_button.addEventListener("click", give_answer)
+
+        var text_box = document.querySelector("#text_box")
+        var save_container = document.querySelector("#stored_text")
+        var save_button = document.querySelector("#save_text_button")
+
+        function save_text()
+        {
+            // Storing the text
+            var text = text_box.value 
+            // Using the stored value
+            save_container.innerHTML += "<p>" + text + "<p>"
+            // Resettig the text_box
+            text_box.value = ""
+        }
+
+        save_button.addEventListener("click", save_text)
+    </script>
+</body>
+</html>
